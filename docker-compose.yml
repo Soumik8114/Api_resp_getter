@@ -4,13 +4,13 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        - PORT=${BACKEND_PORT:-3001}
+        - PORT=3001
     extra_hosts:
       - "localhost:host-gateway"
     ports:
-      - "${BACKEND_PORT:-3001}:${BACKEND_PORT:-3001}"
+      - "${BACKEND_PORT:-3001}:3001"
     environment:
-      - PORT=${BACKEND_PORT:-3001}
+      - PORT=3001
       - SIGNAL_API_URL=${SIGNAL_API_URL:-http://localhost:8080}
       - NODE_ENV=${NODE_ENV:-production}
     volumes:
@@ -26,7 +26,7 @@ services:
       dockerfile: Dockerfile
       args:
         - PORT=${CLIENT_PORT:-3000}
-        - REACT_APP_API_URL=${BACKEND_URL:-http://localhost:3001}
+        - REACT_APP_API_URL=${BACKEND_URL:-/}
     ports:
       - "${CLIENT_PORT:-3000}:${CLIENT_PORT:-3000}"
     environment:

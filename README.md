@@ -55,14 +55,15 @@ cp .env.example .env
 # (Optional) Customize ports in .env file
 # BACKEND_PORT=3001
 # CLIENT_PORT=3000
+# BACKEND_URL=/ (the default; routes Socket.IO through the frontend)
 
 # Build and start containers
 docker compose up --build
 ```
-
-The application will be available at:
-- Frontend: [http://localhost:3000](http://localhost:3000) (or your configured `CLIENT_PORT`)
+ost:3000](http://localhost:3000) (or your configured `CLIENT_PORT`)
 - Backend: [http://localhost:3001](http://localhost:3001) (or your configured `BACKEND_PORT`)
+
+The frontend connects to the backend through its own origin by default, so the WhatsApp QR also loads when opening the UI through a remote host or forwarded port. Set `BACKEND_URL` only when connecting directly to a separately exposed backend.
 
 To stop the containers:
 ```bash
@@ -74,6 +75,8 @@ docker compose down
 #### Web Interface
 
 ```bash
+The application will be available at:
+- Frontend: [http://localh
 # Terminal 1: Start backend
 npm run start:server
 
